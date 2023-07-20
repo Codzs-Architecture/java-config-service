@@ -1,0 +1,53 @@
+spring:
+  cloud:
+    config:
+      server:
+        git:
+          uri: file:///${user.home}\\Nitin\\Code\\codzs\\java\\java-codzs-config
+          search-paths:
+            - '*domain/{application}'
+          repos:
+            pattern:
+              - '*/staging'
+              - '*/production'
+            uri: file:///${user.home}\\Nitin\\Code\\codzs\\java\\java-codzs-config
+            search-paths:
+              - '*domain/{application}'
+          default-label: main
+          clone-on-start: true
+          order: 1
+        jdbc:
+          enabled: true
+          default-label: main
+          sql: SELECT PROP_KEY, VALUE from PROPERTIES where APPLICATION=? and (PROFILE=? or PROFILE is NULL) and LABEL=?
+          clone-on-start: true
+          order: 2
+        redis:
+          enabled: true
+          default-label: main
+          clone-on-start: true
+          order: 3
+    bus:
+      trace:
+        enabled: true
+
+  data:
+    redis:
+      host: ${config.redis.host}
+      port: ${config.redis.port}
+      repositories:
+        enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  datasource:
+    url: jdbc:mysql://${config.mysql.host}:${config.mysql.port}/configuration
+    username: ${config.mysql.username}
+    password: ${config.mysql.password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+#
+#  bus:
+#    enabled: true
