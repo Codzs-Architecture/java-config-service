@@ -1,19 +1,25 @@
 # Config Server Repository
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) ![GitHub issues](https://img.shields.io/github/issues/khaitan-nitin/java-config-service)
+
 
 Welcome to the Config Server Repository! This repository contains the source code for a configuration server written in Spring Boot and Java that uses GitHub as its config source. The Config Server is designed to centralize and manage application configurations, making it easy to maintain and update configurations across multiple services.
 
 ## Table of Contents
-* Features
-* Getting Started
-  * Prerequisites
-  * Setup 
-* Usage 
-* Configuration 
-* Contributing 
-* License
-  
+* [Features](#features)
+* [Getting Started](#getting-started)
+  * [Prerequisites](#prerequisites)
+  * [Setup](#setup) 
+* [Usage](#usage) 
+* [Supported Configuration Sources](#supported-configuration-sources)
+  * [GitHub](#github)
+  * [Database](#database)
+  * [Redis](#redis)
+* [Swagger](#swagger)
+* [Configuration](#configuration)
+* [Contributing](#contributing)
+* [License](#license)
+
 ## Features
 * Centralized configuration management using Spring Cloud Config. 
 * Utilizes GitHub as the remote configuration source for easy versioning and collaboration. 
@@ -88,6 +94,14 @@ Make sure you have the following installed:
     * `keystore.password`: Key store password
     * `server.ssl.keystore`: Path to the ssl key store file
     * `server.ssl.password`: SSL Key store password
+    
+    To configure IDE, do the below entry in the environment variable in the IDE (and change the values as per your environment):
+    ```
+    -Dspring.profiles.active=local
+    
+    admin.client.url=https://dev.localhost.com:5001; admin.client.password=password; config.mysql.host=127.0.0.1; config.mysql.port=3306; config.mysql.username=root; config.mysql.password=Testing@123; config.redis.host=localhost; config.redis.port=6379; config.password=password; keystore.location=file:////Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resources/local/server.jks; keystore.alias=mytestkey; keystore.password=letmein; server.ssl.keystore=/Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resources/local/dev.localhost.com.p12; server.ssl.password=cerpassword
+    ```
+
 7.  Set up the Admin Server using the instructions in the Admin Server repository README. using the link: https://github.com/khaitan-nitin/java-admin-service.git
 
 By default, the Config Server will run on port `5002`. You can access the server at `https://dev.localhost.com:5002`. Admin port is configured as `6002`.
@@ -147,9 +161,18 @@ CREATE TABLE PROPERTIES (
     CREATED_ON timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 ```
+The query to read the configuration from the database is defined in `application-config-service.yml`.
+
+Below is a sample insert query for the database:
+```
+insert into PROPERTIES (PROP_KEY, VALUE, APPLICATION, PROFILE, LABEL) values ('configA', 'Config A', 'java-admin-service', 'dev', 'main');
+insert into PROPERTIES (PROP_KEY, VALUE, APPLICATION, PROFILE, LABEL) values ('configB', 'Config B - Dev', 'java-admin-service', 'dev', 'main');
+insert into PROPERTIES (PROP_KEY, VALUE, APPLICATION, PROFILE, LABEL) values ('configC', 'Config C - Default1', 'java-admin-service', NULL, 'main');
+```
 
 ### Redis
 The Config Server supports Redis as a remote configuration source. It has been defined in order 3 in `application-config-service.yml`
+
 
 ## Swagger
 Swagger is a set of open-source tools built around the OpenAPI Specification that can help you design, build, document and consume REST APIs. The url for the swagger is: https://dev.localhost.com:6002/management/swagger-ui/index.html

@@ -1,10 +1,10 @@
-package com.codzs.javaconfigadmin;
+package com.codzs;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class JavaConfigAdminApplicationTests {
+class ApplicationTests {
 
 	@Test
 	void contextLoads() {
