@@ -10,6 +10,7 @@ spring:
             user:
               name: ${spring.security.user.name}
               password: ${spring.security.user.password}
+          management-base-url: https://local.codzs.com:6002
 
 management:
   endpoints:
@@ -37,9 +38,10 @@ management:
 
   server:
     ssl:
-      enabled: false
-  #      key-store: classpath:management.jks
-  #      key-password: secret
+      key-store: ${server.ssl.keystore}
+      key-store-password: ${server.ssl.password}
+      key-store-type: pkcs12
+      key-password: ${server.ssl.password}
 
   security:
     enabled: true

@@ -24,5 +24,6 @@ management:
   server:
     port: 6002
 
+
 server:
   port: 5002

@@ -35,37 +35,42 @@ Make sure you have the following installed:
 * Java Development Kit (JDK) 17 or later
 * Maven
 * Git
+* MySql
+* Redis
+* Kafka
 
 ### Setup
-1.  Clone the `sample config repository` to your local machine:
+1.  Copy all the 3 repositories to your local machine in the same folder.
+2.  Clone the `sample config repository` to your local machine:
     ```
     git clone https://github.com/khaitan-nitin/java-codzs-config.git
     cd java-codzs-config
     ```
-2.  Clone the `sample keys repository` to your local machine:
+3.  Clone the `sample keys repository` to your local machine:
     ```
-    git clone https://github.com/khaitan-nitin/java-codzs-resources.git
-    cd java-codzs-resources
+    git clone https://github.com/khaitan-nitin/java-codzs-resource.git
+    cd java-codzs-resource
     ```
-3.  Clone the `config server repository` to your local machine:
+4.  Clone the `config server repository` to your local machine:
     ```
     git clone https://github.com/khaitan-nitin/java-config-service.git
     cd java-config-service
     ```
-4.  Build the `config server project` using Maven:
+5.  Build the `config server project` using Maven:
     ```
     mvn clean install
     ```
-5.  Set up the `config server database` in mysql using the script below:
+6.  Set up the `config server database` in mysql using the script below (change the values as per your environment):
     ```
     mvn clean flyway:migrate -Dflyway.user=root -Dflyway.password=Testing@123 -Dflyway.schemas=configuration -Dflyway.url=jdbc:mysql://127.0.0.1:3306/configuration
     ```
-6.  Run the Config Server:
+7.  Run the Config Server:
     ```
     java -jar target/java-config-service.jar 
-    -Dspring.profiles.active=dev 
-    -Dadmin.client.url=https://dev.localhost.com:5001 
+    -Dspring.profiles.active=local 
+    -Dadmin.client.url=https://local.codzs.com:5001 
     -Dadmin.client.password=password 
+    -Dmanagement.server.base-path=https://local.codzs.com:6002
     -Dconfig.mysql.host=127.0.0.1 
     -Dconfig.mysql.port=3306 
     -Dconfig.mysql.username=root 
@@ -73,15 +78,16 @@ Make sure you have the following installed:
     -Dconfig.redis.host=localhost 
     -Dconfig.redis.port=6379 
     -Dconfig.password=password 
-    -Dkeystore.location=file:///path/to/java-codzs-resources/<environment>/server.jks 
-    -Dkeystore.alias=mytestkey 
+    -Dkeystore.location=file:///path/to/java-codzs-resource/<environment>/server.jks 
+    -Dkeystore.alias=local.codzs 
     -Dkeystore.password=letmein 
-    -Dserver.ssl.keystore=/path/to/java-codzs-resources/<environment>/dev.localhost.com.p12 
-    -Dserver.ssl.password=cerpassword
+    -Dserver.ssl.keystore=/path/to/java-codzs-resource/<environment>/local.codzs.com.p12 
+    -Dserver.ssl.password=localpassword
     ```
     * `spring.profiles.active`: current active profile as per the environment
     * `admin.client.url`: Admin server base URL
     * `admin.client.password`: Admin server password
+    * `management.server.base-path`: Management server base URL
     * `config.redis.host`: Config server redis database host
     * `config.redis.port`: Config server redis database port
     * `config.mysql.host`: Config server mysql database host
@@ -99,12 +105,12 @@ Make sure you have the following installed:
     ```
     -Dspring.profiles.active=local
     
-    admin.client.url=https://dev.localhost.com:5001; admin.client.password=password; config.mysql.host=127.0.0.1; config.mysql.port=3306; config.mysql.username=root; config.mysql.password=Testing@123; config.redis.host=localhost; config.redis.port=6379; config.password=password; keystore.location=file:////Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resources/local/server.jks; keystore.alias=mytestkey; keystore.password=letmein; server.ssl.keystore=/Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resources/local/dev.localhost.com.p12; server.ssl.password=cerpassword
+    admin.client.url=https://local.codzs.com:5001; admin.client.password=password; management.server.base-path=https://local.codzs.com:6002; config.mysql.host=127.0.0.1; config.mysql.port=3306; config.mysql.username=root; config.mysql.password=Testing@123; config.redis.host=localhost; config.redis.port=6379; config.password=password; keystore.location=file:////Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/server.jks; keystore.alias=local.codzs; keystore.password=letmein; server.ssl.keystore=/Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/local.codzs.com.p12; server.ssl.password=localpassword
     ```
 
-7.  Set up the Admin Server using the instructions in the Admin Server repository README. using the link: https://github.com/khaitan-nitin/java-admin-service.git
+8.  Set up the Admin Server using the instructions in the Admin Server repository README. using the link: https://github.com/khaitan-nitin/java-admin-service.git
 
-By default, the Config Server will run on port `5002`. You can access the server at `https://dev.localhost.com:5002`. Admin port is configured as `6002`.
+By default, the Config Server will run on port `5002`. Local url to access admin server is `https://local.codzs.com:5002`. Admin port is configured as `6002`.
 
 ## Usage
 To use the Config Server in your Spring Boot application, you need to configure your application to connect to this server.
@@ -124,7 +130,7 @@ yaml
    spring:
         # Start: Spring Config Client
         config:
-            import: optional:configserver:https://dev.localhost.com:5002
+            import: optional:configserver:https://local.codzs.com:5002
             cloud:
                 config:
                     profile: ${spring.profiles.active}
@@ -175,7 +181,7 @@ The Config Server supports Redis as a remote configuration source. It has been d
 
 
 ## Swagger
-Swagger is a set of open-source tools built around the OpenAPI Specification that can help you design, build, document and consume REST APIs. The url for the swagger is: https://dev.localhost.com:6002/management/swagger-ui/index.html
+Swagger is a set of open-source tools built around the OpenAPI Specification that can help you design, build, document and consume REST APIs. The url for the swagger is: https://local.codzs.com:6002/management/swagger-ui/index.html
 
 ## Configuration
 The Config Server can be customized to suit various requirements. You can modify the following files and settings:
