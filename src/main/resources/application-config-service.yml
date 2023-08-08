@@ -6,6 +6,7 @@ spring:
           uri: file:///${user.home}\\Nitin\\Code\\codzs\\java\\java-codzs-config
           search-paths:
             - '*domain/{application}'
+            - '*domain'
           repos:
             pattern:
               - '*/staging'
@@ -13,6 +14,7 @@ spring:
             uri: file:///${user.home}\\Nitin\\Code\\codzs\\java\\java-codzs-config
             search-paths:
               - '*domain/{application}'
+              - '*domain'
           default-label: main
           clone-on-start: true
           order: 1
@@ -48,6 +50,6 @@ spring:
     username: ${config.mysql.username}
     password: ${config.mysql.password}
     driver-class-name: com.mysql.cj.jdbc.Driver
-#
+
 #  bus:
 #    enabled: true

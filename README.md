@@ -70,7 +70,7 @@ Make sure you have the following installed:
     -Dspring.profiles.active=local 
     -Dadmin.client.url=https://local.codzs.com:5001 
     -Dadmin.client.password=password 
-    -Dmanagement.server.base-path=https://local.codzs.com:6002
+    -Dmanagement.server.base.url=https://local.codzs.com:6002
     -Dconfig.mysql.host=127.0.0.1 
     -Dconfig.mysql.port=3306 
     -Dconfig.mysql.username=root 
@@ -87,7 +87,7 @@ Make sure you have the following installed:
     * `spring.profiles.active`: current active profile as per the environment
     * `admin.client.url`: Admin server base URL
     * `admin.client.password`: Admin server password
-    * `management.server.base-path`: Management server base URL
+    * `management.server.base.url`: Management server base URL
     * `config.redis.host`: Config server redis database host
     * `config.redis.port`: Config server redis database port
     * `config.mysql.host`: Config server mysql database host
@@ -105,7 +105,7 @@ Make sure you have the following installed:
     ```
     -Dspring.profiles.active=local
     
-    admin.client.url=https://local.codzs.com:5001; admin.client.password=password; management.server.base-path=https://local.codzs.com:6002; config.mysql.host=127.0.0.1; config.mysql.port=3306; config.mysql.username=root; config.mysql.password=Testing@123; config.redis.host=localhost; config.redis.port=6379; config.password=password; keystore.location=file:////Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/server.jks; keystore.alias=local.codzs; keystore.password=letmein; server.ssl.keystore=/Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/local.codzs.com.p12; server.ssl.password=localpassword
+    admin.client.url=https://local.codzs.com:5001; admin.client.password=password; management.server.base.url=https://local.codzs.com:6002; config.mysql.host=127.0.0.1; config.mysql.port=3306; config.mysql.username=root; config.mysql.password=Testing@123; config.redis.host=localhost; config.redis.port=6379; config.password=password; keystore.location=file:////Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/server.jks; keystore.alias=local.codzs; keystore.password=letmein; server.ssl.keystore=/Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/local.codzs.com.p12; server.ssl.password=localpassword
     ```
 
 8.  Set up the Admin Server using the instructions in the Admin Server repository README. using the link: https://github.com/khaitan-nitin/java-admin-service.git
