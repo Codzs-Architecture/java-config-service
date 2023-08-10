@@ -71,6 +71,10 @@
 			<groupId>com.codzs</groupId>
 			<artifactId>resource-service</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>com.codzs</groupId>
+			<artifactId>core</artifactId>
+		</dependency>
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

@@ -20,10 +20,12 @@ spring:
 #      source: @java.version@
 #      target: @java.version@
 
+platform:
+  type: AWS_EC2_INSTANCE
+
 management:
   server:
     port: 6002
-
 
 server:
   port: 5002
