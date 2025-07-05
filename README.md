@@ -15,6 +15,7 @@ Welcome to the Config Server Repository! This repository contains the source cod
   * [GitHub](#github)
   * [Database](#database)
   * [Redis](#redis)
+  * [MongoDB](#mongodb)
 * [Swagger](#swagger)
 * [Configuration](#configuration)
 * [Contributing](#contributing)
@@ -66,23 +67,7 @@ Make sure you have the following installed:
     ```
 7.  Run the Config Server:
     ```
-    java -jar target/java-config-service.jar 
-    -Dspring.profiles.active=local 
-    -Dadmin.client.url=https://local.codzs.com:5001 
-    -Dadmin.client.password=password 
-    -Dmanagement.server.base.url=https://local.codzs.com:6002
-    -Dconfig.mysql.host=127.0.0.1 
-    -Dconfig.mysql.port=3306 
-    -Dconfig.mysql.username=root 
-    -Dconfig.mysql.password=Testing@123 
-    -Dconfig.redis.host=localhost 
-    -Dconfig.redis.port=6379 
-    -Dconfig.password=password 
-    -Dkeystore.location=file:///path/to/java-codzs-resource/<environment>/server.jks 
-    -Dkeystore.alias=local.codzs 
-    -Dkeystore.password=letmein 
-    -Dserver.ssl.keystore=/path/to/java-codzs-resource/<environment>/local.codzs.com.p12 
-    -Dserver.ssl.password=localpassword
+    java -Dspring.profiles.active=local -Dadmin.client.url=https://local.codzs.com:5001 -Dadmin.client.password=password -Dmanagement.server.base.url=https://local.codzs.com:6002 -Dconfig.mysql.host=127.0.0.1 -Dconfig.mysql.port=3306 -Dconfig.mysql.username=root -Dconfig.mysql.password=Testing@123 -Dconfig.redis.host=localhost -Dconfig.redis.port=6379 -Dconfig.password=password -Dkeystore.location=file:///Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/server.jks -Dkeystore.alias=local.codzs -Dkeystore.password=letmein -Dserver.ssl.keystore=/Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/local.codzs.com.p12 -Dserver.ssl.password=localpassword -Dspring.flyway.validate-on-migrate=false -jar target/java-config-service.jar
     ```
     * `spring.profiles.active`: current active profile as per the environment
     * `admin.client.url`: Admin server base URL
@@ -178,6 +163,11 @@ insert into PROPERTIES (PROP_KEY, VALUE, APPLICATION, PROFILE, LABEL) values ('c
 
 ### Redis
 The Config Server supports Redis as a remote configuration source. It has been defined in order 3 in `application-config-service.yml`
+
+### MongoDB
+The Config Server supports MongoDB as a remote configuration source. It has been defined in order 4 in `application-config-service.yml`. To use MongoDB as a configuration source, we have created a sample database with the following structure:
+
+**Note**: MongoDB support is currently prepared but requires MongoDB dependencies to be added to the framework. The configuration is ready for future implementation when MongoDB support is needed.
 
 
 ## Swagger

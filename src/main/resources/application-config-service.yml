@@ -29,6 +29,12 @@ spring:
           default-label: main
           clone-on-start: true
           order: 3
+        mongodb:
+          enabled: true
+          default-label: main
+          collection: properties
+          clone-on-start: true
+          order: 4
     bus:
       trace:
         enabled: true
@@ -37,6 +43,12 @@ spring:
     redis:
       host: ${config.redis.host}
       port: ${config.redis.port}
+      repositories:
+        enabled: true
+    mongodb:
+      host: ${config.mongodb.host}
+      port: ${config.mongodb.port}
+      database: ${config.mongodb.database}
       repositories:
         enabled: true
 

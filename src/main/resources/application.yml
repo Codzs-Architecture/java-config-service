@@ -2,6 +2,11 @@ spring:
   application:
     name: java-config-service
 
+  # Spring WebMVC configuration to handle exception conflicts
+  mvc:
+    problemdetails:
+      enabled: false
+
   security:
     user:
       name: config-service-user
@@ -11,6 +16,12 @@ spring:
   profiles:
     active: jdbc,redis,git
     include: config-service,keystore,admin
+
+# Logging configuration to suppress specific warnings
+logging:
+  level:
+    org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver: ERROR
+    org.springframework.web.method.HandlerMethodMappingNamingStrategy: ERROR
 
 # Entry to show this information on spring boot admin
 #info:
