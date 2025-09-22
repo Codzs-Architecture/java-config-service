@@ -41,6 +41,11 @@
 			<artifactId>spring-cloud-starter-stream-kafka</artifactId>
 		</dependency>
 
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+		</dependency>
+
 		<!-- Start| dependency for mysql -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -63,18 +68,19 @@
 			<artifactId>spring-boot-starter-data-redis</artifactId>
 		</dependency>
 
-		<!-- Note: MongoDB support can be added when framework includes MongoDB dependencies -->
-		<!-- 
+		<!-- MongoDB support for config source -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-mongodb</artifactId>
 		</dependency>
-		-->
 
+		<!-- Spring Boot Admin Client temporarily disabled - incompatible with Spring Boot 4.0.0-M2 -->
+		
 		<dependency>
 			<groupId>com.codzs</groupId>
 			<artifactId>admin-client-service</artifactId>
 		</dependency>
+		
 		<dependency>
 			<groupId>com.codzs</groupId>
 			<artifactId>resource-service</artifactId>

@@ -38,6 +38,7 @@ Make sure you have the following installed:
 * Git
 * MySql
 * Redis
+* MongoDB (optional, for MongoDB config source)
 * Kafka
 
 ### Setup
@@ -67,7 +68,7 @@ Make sure you have the following installed:
     ```
 7.  Run the Config Server:
     ```
-    java -Dspring.profiles.active=local -Dadmin.client.url=https://local.codzs.com:5001 -Dadmin.client.password=password -Dmanagement.server.base.url=https://local.codzs.com:6002 -Dconfig.mysql.host=127.0.0.1 -Dconfig.mysql.port=3306 -Dconfig.mysql.username=root -Dconfig.mysql.password=Testing@123 -Dconfig.redis.host=localhost -Dconfig.redis.port=6379 -Dconfig.password=password -Dkeystore.location=file:///Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/server.jks -Dkeystore.alias=local.codzs -Dkeystore.password=letmein -Dserver.ssl.keystore=/Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/local.codzs.com.p12 -Dserver.ssl.password=localpassword -Dspring.flyway.validate-on-migrate=false -jar target/java-config-service.jar
+    java -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=4002 -Dspring.profiles.active=local -Dadmin.client.url=https://local.codzs.com:5001 -Dadmin.client.password=password -Dmanagement.server.base.url=https://local.codzs.com:6002 -Dconfig.mysql.host=127.0.0.1 -Dconfig.mysql.port=3306 -Dconfig.mysql.username=root -Dconfig.mysql.password=Testing@123 -Dconfig.redis.host=localhost -Dconfig.redis.port=6379 -Dconfig.mongodb.host=localhost -Dconfig.mongodb.port=27017 -Dconfig.mongodb.database=codzs_config_local -Dconfig.password=password -Dkeystore.location=file:///Users/nitinkhaitan/Nitin/Code/codzs/java/java-microserivce-project/java-codzs-resource/local/server.jks -Dkeystore.alias=local.codzs -Dkeystore.password=letmein -Dserver.ssl.keystore=/Users/nitinkhaitan/Nitin/Code/codzs/java/java-microserivce-project/java-codzs-resource/local/local.codzs.com.p12 -Dserver.ssl.password=localpassword -Dspring.flyway.validate-on-migrate=false -jar target/java-config-service.jar
     ```
     * `spring.profiles.active`: current active profile as per the environment
     * `admin.client.url`: Admin server base URL
@@ -79,6 +80,9 @@ Make sure you have the following installed:
     * `config.mysql.port`: Config server mysql database port
     * `config.mysql.username`: Config server mysql database username
     * `config.mysql.password`: Config server mysql database password
+    * `config.mongodb.host`: Config server mongodb database host
+    * `config.mongodb.port`: Config server mongodb database port
+    * `config.mongodb.database`: Config server mongodb database name
     * `config.password`: Config server's password
     * `keystore.location`: Path to the key store file
     * `keystore.alias`: Key store alias (used to encrypt/decrypt the password)
@@ -90,7 +94,7 @@ Make sure you have the following installed:
     ```
     -Dspring.profiles.active=local
     
-    admin.client.url=https://local.codzs.com:5001; admin.client.password=password; management.server.base.url=https://local.codzs.com:6002; config.mysql.host=127.0.0.1; config.mysql.port=3306; config.mysql.username=root; config.mysql.password=Testing@123; config.redis.host=localhost; config.redis.port=6379; config.password=password; keystore.location=file:////Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/server.jks; keystore.alias=local.codzs; keystore.password=letmein; server.ssl.keystore=/Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/local.codzs.com.p12; server.ssl.password=localpassword
+    admin.client.url=https://local.codzs.com:5001; admin.client.password=password; management.server.base.url=https://local.codzs.com:6002; config.mysql.host=127.0.0.1; config.mysql.port=3306; config.mysql.username=root; config.mysql.password=Testing@123; config.redis.host=localhost; config.redis.port=6379; config.password=password; keystore.location=file:////Users/nitinkhaitan/Nitin/Code/codzs/java/java-microserivce-project/java-codzs-resource/local/server.jks; keystore.alias=local.codzs; keystore.password=letmein; server.ssl.keystore=/Users/nitinkhaitan/Nitin/Code/codzs/java/java-codzs-resource/local/local.codzs.com.p12; server.ssl.password=localpassword
     ```
 
 8.  Set up the Admin Server using the instructions in the Admin Server repository README. using the link: https://github.com/khaitan-nitin/java-admin-service.git
@@ -167,7 +171,50 @@ The Config Server supports Redis as a remote configuration source. It has been d
 ### MongoDB
 The Config Server supports MongoDB as a remote configuration source. It has been defined in order 4 in `application-config-service.yml`. To use MongoDB as a configuration source, we have created a sample database with the following structure:
 
-**Note**: MongoDB support is currently prepared but requires MongoDB dependencies to be added to the framework. The configuration is ready for future implementation when MongoDB support is needed.
+```javascript
+// Collection: param
+{
+  "_id": ObjectId("..."),
+  "key": "configA",
+  "value": "Config A",
+  "type": "string",
+  "application": "java-admin-service",
+  "profile": "dev",
+  "label": "main",
+  "createdOn": ISODate("2025-01-01T00:00:00.000Z")
+}
+```
+
+**MongoDB Setup:**
+1. **Enable MongoDB Profile**: Add `mongodb` to active profiles in `application.yml`
+2. **Configuration Properties**: Set `config.mongodb.host`, `config.mongodb.port`, and `config.mongodb.database` in your configuration
+3. **Sample Data**: The MongoDB data initializer will automatically create sample configuration properties on first startup
+4. **Connection Validation**: MongoDB connection is validated at startup and logged
+
+**Sample MongoDB Documents:**
+```javascript
+// Insert sample configuration documents
+db.param.insertMany([
+  {
+    "key": "sample.property",
+    "value": "mongodb-value",
+    "type": "string",
+    "application": "java-config-service",
+    "profile": "local",
+    "label": "main",
+    "createdOn": new Date()
+  },
+  {
+    "key": "database.type",
+    "value": "mongodb",
+    "type": "string",
+    "application": "java-config-service",
+    "profile": "local",
+    "label": "main",
+    "createdOn": new Date()
+  }
+]);
+```
 
 
 ## Swagger

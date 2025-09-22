@@ -14,10 +14,23 @@ public class WebSecurityConfig {
     
     @Bean
     @Order(1)
+    public SecurityFilterChain swaggerFilterChain(HttpSecurity http) throws Exception {
+        http.securityMatcher("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/api-docs/**")
+            .authorizeHttpRequests(authz -> authz
+                .anyRequest().permitAll()
+            )
+            .csrf(csrf -> csrf.disable());
+
+        return http.build();
+    }
+
+    @Bean
+    @Order(2)
     public SecurityFilterChain configServiceFilterChain(HttpSecurity http) throws Exception {
         http.securityMatcher("/**")
             .authorizeHttpRequests(authz -> authz
                 .requestMatchers("/management/**").hasRole("MANAGEMENT_ADMIN")
+                .requestMatchers("/test-mongo", "/test-mongo-raw", "/health-check").permitAll()
                 .anyRequest().authenticated()
             )
             .csrf(csrf -> csrf.disable())

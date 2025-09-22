@@ -56,10 +56,12 @@ management:
 springdoc:
   api-docs:
     enabled: true
-    path: /api-docs
+    path: /v3/api-docs
   swagger-ui:
     enabled: true
     path: /swagger-ui.html
-  show-actuator: true
-  use-management-port: true
+    config-url: /v3/api-docs/swagger-config
+    url: /v3/api-docs
+  show-actuator: false
+  use-management-port: false
 # End: OpenApi
