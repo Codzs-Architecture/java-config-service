@@ -14,7 +14,7 @@ spring:
       roles: MANAGEMENT_ADMIN
 
   profiles:
-    active: jdbc,redis,git
+    active: redis,git,mongodb #jdbc,
     include: config-service,keystore,admin
 
 # Logging configuration to suppress specific warnings
@@ -22,6 +22,8 @@ logging:
   level:
     org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver: ERROR
     org.springframework.web.method.HandlerMethodMappingNamingStrategy: ERROR
+    org.springframework.cloud.config.server.environment.MongoEnvironmentRepository: DEBUG
+    org.springframework.data.mongodb: DEBUG
 
 # Entry to show this information on spring boot admin
 #info:
