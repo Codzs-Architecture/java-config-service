@@ -32,7 +32,7 @@ public class CustomEnvironmentController {
             FilterContext.setFilter(filter);
             
             // Call the repository directly (same as default implementation)
-            Environment environment = repository.findOne(name, profiles, label);
+            Environment environment = repository.findOne(name, profiles, null);
             
             return environment;
         } finally {

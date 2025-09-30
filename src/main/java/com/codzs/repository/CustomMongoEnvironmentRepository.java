@@ -36,9 +36,27 @@ public class CustomMongoEnvironmentRepository extends MongoDbEnvironmentReposito
             
             // Apply filter on label field if filter is present in ThreadLocal
             if (FilterContext.hasFilter()) {
-                String filter = FilterContext.getFilter();
-                // Filter documents where label array contains the filter value
-                query.addCriteria(Criteria.where("label").in(filter));
+                String filterString = FilterContext.getFilter();
+                String[] filters = filterString.split(",");
+                
+                if (filters.length == 1) {
+                    // Single filter - simple criteria
+                    String filter = filters[0].trim();
+                    query.addCriteria(Criteria.where("label").regex("^" + filter + "$", "i"));
+                } else {
+                    // Multiple filters - OR condition
+                    List<Criteria> labelCriteria = new ArrayList<>();
+                    for (String filter : filters) {
+                        String trimmedFilter = filter.trim();
+                        if (!trimmedFilter.isEmpty()) {
+                            labelCriteria.add(Criteria.where("label").regex("^" + trimmedFilter + "$", "i"));
+                        }
+                    }
+                    // Apply OR condition for multiple filters
+                    if (!labelCriteria.isEmpty()) {
+                        query.addCriteria(new Criteria().orOperator(labelCriteria.toArray(new Criteria[0])));
+                    }
+                }
             }
             
             @SuppressWarnings("unchecked")
