@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: java-config-service
+
+  # Spring WebMVC configuration to handle exception conflicts
+  mvc:
+    problemdetails:
+      enabled: false
+
+  security:
+    user:
+      name: config-service-user
+      password: ${config.password}
+      roles: MANAGEMENT_ADMIN
+
+  profiles:
+    active: redis,git,mongodb #jdbc,
+    include: config-service,keystore,admin
+
+# Logging configuration to suppress specific warnings
+logging:
+  level:
+    org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver: ERROR
+    org.springframework.web.method.HandlerMethodMappingNamingStrategy: ERROR
+    org.springframework.cloud.config.server.environment.MongoEnvironmentRepository: DEBUG
+    org.springframework.data.mongodb: DEBUG
+
+# Entry to show this information on spring boot admin
+#info:
+#  app:
+#    encoding: @project.build.sourceEncoding@
+#    java:
+#      source: @java.version@
+#      target: @java.version@
+
+platform:
+  type: AWS_EC2_INSTANCE
+
+management:
+  server:
+    port: 6002
+
+server:
+  port: 5002

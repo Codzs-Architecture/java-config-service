@@ -1,0 +1,67 @@
+spring:
+  boot:
+    admin:
+      client:
+        url: ${admin.client.url}
+        username: admin-service-user
+        password: ${admin.client.password}
+        instance:
+          metadata:
+            user:
+              name: ${spring.security.user.name}
+              password: ${spring.security.user.password}
+          management-base-url: ${management.server.base.url}
+
+management:
+  endpoints:
+    web:
+      base-path: /management
+      exposure:
+        include: "*"
+    loggers:
+      enabled: true
+    health:
+      validate-group-membership: false
+      group:
+        db:
+          include: db
+
+  health:
+    db:
+      enabled: true
+    elasticsearch:
+      enabled: true
+    mongo:
+      enabled: true
+    redis:
+      enabled: true
+
+#  server:
+#    ssl:
+#      key-store: ${server.ssl.keystore}
+#      key-store-password: ${server.ssl.password}
+#      key-store-type: pkcs12
+#      key-password: ${server.ssl.password}
+
+  security:
+    enabled: true
+
+  info:
+    env:
+      enabled: true
+    git:
+      mode: full
+
+# Start: OpenApi
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    config-url: /v3/api-docs/swagger-config
+    url: /v3/api-docs
+  show-actuator: false
+  use-management-port: false
+# End: OpenApi
